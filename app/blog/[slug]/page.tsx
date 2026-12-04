@@ -1,4 +1,4 @@
-import { getPost, getPosts } from "@/data/posts";
+import { PostSource } from "@/data/posts";
 import { notFound } from "next/navigation";
 import {Layout} from '@/data/mdx/Layout'
 import { Metadata } from "next";
@@ -10,7 +10,7 @@ export async function generateMetadata(
   { params}: {params:{slug:string}}
 ): Promise<Metadata> {
   // read route params
-  const post = await getPost(params.slug);
+  const post = await PostSource.getPost(params.slug);
   return {
     title: post?.title,
     description: post?.description
@@ -18,14 +18,14 @@ export async function generateMetadata(
 }
 
 export async function generateStaticParams() {
-  const posts = await getPosts();
+  const posts = await PostSource.getPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export default async function Page({ params }: {
   params: { slug: string } }) {
-  const post = await getPost(params.slug);
-  const posts = await getPosts();
+  const post = await PostSource.getPost(params.slug);
+  const posts = await PostSource.getPosts();
   const shuffPosts = getRandomArray(posts, 3)
   if (!post) return notFound();
   return (

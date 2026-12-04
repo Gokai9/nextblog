@@ -2,12 +2,12 @@
 
 import Blog from "@/app/blog/blog"
 import meta from "../componets/helper/metadata";
-import { getPosts } from "@/data/posts";
+import { PostSource } from "@/data/posts";
 
 export const metadata = meta("Blogs", "Programming Blogs")
 
 const Blogs = async() => {
-  const posts = await getPosts();
+  const posts = await PostSource.getPosts();
   return (
     // Do what you need to do
     <>
