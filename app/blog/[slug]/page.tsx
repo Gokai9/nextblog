@@ -4,7 +4,7 @@ import {Layout} from '@/data/mdx/Layout'
 import { Metadata } from "next";
 import Me from "@/app/componets/Me"
 import Link from "next/link";
-import { getRandomArray } from "@/app/componets/helper/getrandomarray";
+import { selectRelatedPosts } from "@/data/posts/select-related-posts";
 
 export async function generateMetadata(
   { params}: {params:{slug:string}}
@@ -26,8 +26,8 @@ export default async function Page({ params }: {
   params: { slug: string } }) {
   const post = await PostSource.getPost(params.slug);
   const posts = await PostSource.getPosts();
-  const shuffPosts = getRandomArray(posts, 3)
   if (!post) return notFound();
+  const shuffPosts = selectRelatedPosts(posts, 3, post.slug)
   return (
     <main className="flex flex-col justify-center items-center lg:h-fit my-4 bg-gray-900 text-gray-900 font-sans antialiased">
     {/* <article className="prose lg:prose-xl text-slate-50 max-w-screen-lg flex flex-col mb-10">
