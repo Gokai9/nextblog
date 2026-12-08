@@ -10,7 +10,7 @@ export function Layout({ children }: { children: string }) {
       options={{
         mdxOptions: {},
       }}
-      components={{A, Component}}
+      components={{...A, Component}}
     />
   );
 }
