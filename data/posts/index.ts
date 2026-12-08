@@ -12,3 +12,10 @@ export type Posts = {
 };
 
 export { PostSource } from "./source-fs";
+export {
+  filterPosts,
+  sortPostsByDate,
+  paginatePosts,
+  getCategories,
+  type PaginatedResult,
+} from "./blog-model";
