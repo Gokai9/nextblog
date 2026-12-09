@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Me from "./componets/Me";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
 export default async function Home() {
 

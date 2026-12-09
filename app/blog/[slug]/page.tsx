@@ -30,12 +30,6 @@ export default async function Page({ params }: {
   const shuffPosts = selectRelatedPosts(posts, 3, post.slug)
   return (
     <main className="flex flex-col justify-center items-center lg:h-fit my-4 bg-gray-900 text-gray-900 font-sans antialiased">
-    {/* <article className="prose lg:prose-xl text-slate-50 max-w-screen-lg flex flex-col mb-10">
-      <div><Link style={{ textDecoration: 'none' }} href={"/"}>Home</Link> {">"} <Link style={{ textDecoration: 'none' }} href={"/blog"}>Blog</Link></div>
-      <h1 className="text-slate-50">{post.title}</h1>
-      <div>{post.date}</div>
-      <Layout>{post.body}</Layout>
-    </article> */}
     <div className="container mx-auto px-4 py-8">
         <div className="lg:flex lg:space-x-8">
           {/* Blog Post Section */}

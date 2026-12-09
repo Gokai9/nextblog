@@ -24,22 +24,6 @@ const EachBlog = ({post}:BlogProps) => {
             <Link href={`/blog/${post.slug}`} className="text-blue-600 hover:text-blue-800 mt-4 inline-block">
               Read More
             </Link>
-
-            {/* Comments */}
-            {/* <div className="mt-4">
-              <h3 className="text-lg font-medium">Comments:</h3>
-              {post.comments.length > 0 ? (
-                <ul className="list-disc pl-5">
-                  {post.comments.map((comment, idx) => (
-                    <li key={idx} className="text-sm text-gray-700">
-                      <strong>{comment.name}:</strong> {comment.text}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>No comments yet. Be the first to comment!</p>
-              )}
-            </div> */}
           </div>
     )
 }
