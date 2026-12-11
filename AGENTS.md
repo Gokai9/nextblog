@@ -10,9 +10,9 @@ Personal blog/portfolio. Next.js 16.5 (App Router), React 19, MDX (`@next/mdx`),
 - `pnpm test` — `vitest run`; runs both test files under `data/posts/` (~1s). Single file: `pnpm exec vitest run <file>`
 - `tsc --noEmit` — standalone typecheck (no `typecheck` script; `next build` covers it)
 
-## Lint is broken — do not use it as a gate
+## Lint
 
-`pnpm lint` runs `next lint`, but Next.js 16 removed the `lint` command so it errors. ESLint v9 is installed but requires a flat `eslint.config.*` file; the repo only has `.eslintrc.json`, so `eslint .` also fails. Working verification: `tsc --noEmit` (or `pnpm build`) + `pnpm test`.
+`pnpm lint` runs `eslint . --cache` against the flat `eslint.config.mjs`. Working verification: `pnpm lint`, `tsc --noEmit` (or `pnpm build`) + `pnpm test`.
 
 ## Layout
 
