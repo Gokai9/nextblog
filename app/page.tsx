@@ -8,7 +8,7 @@ export default async function Home() {
         <section className="flex flex-col items-center justify-center h-screen text-center px-4">
         <h1 className="text-5xl font-bold text-blue-400 mb-4">Welcome to My Blog & Portfolio</h1>
         <p className="text-xl mb-8">
-          I'm a passionate developer, writer, and designer sharing my journey and projects with the world.
+          I&apos;m a passionate developer, writer, and designer sharing my journey and projects with the world.
         </p>
         <Link
           href="/about"

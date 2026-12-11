@@ -11,10 +11,10 @@ export default function About() {
           <h1 className="text-4xl font-semibold text-center text-blue-400 mb-8">About Me</h1>
           
           <section className="bg-gray-800 p-6 rounded-lg shadow-lg">
-            <h2 className="text-3xl font-bold text-blue-400">Hello, I'm Sim</h2>
+            <h2 className="text-3xl font-bold text-blue-400">Hello, I&apos;m Sim</h2>
             <p className="mt-4 text-lg">
               I am a passionate Software Engineer with a deep interest in Web Development and Machine Learning. 
-              Over the years, I've gained experience in Programming.
+              Over the years, I&apos;ve gained experience in Programming.
             </p>
             <p className="mt-4 text-lg">
             I am a multilingual individual who can speak Javanese, Indonesian, English, and Japanese. 
