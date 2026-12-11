@@ -114,6 +114,7 @@
 
   /* ---------- Container max-width ---------- */
   --container-max: 72rem;
+  --container: 72rem;
 }
 
 /* Dark mode — system-preference dark via @media (prefers-color-scheme: dark). */
