@@ -63,7 +63,7 @@ export function Avatar({
         "flex items-center justify-center",
         dim,
         text,
-        "bg-tertiary text-muted font-medium",
+        "bg-muted text-muted-foreground font-medium",
         className,
       ]
         .filter(Boolean)
