@@ -97,6 +97,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-tertiary: var(--color-sand-200);
+  --color-accent-hover: var(--color-terracotta-800);
+  --color-destructive: var(--color-terracotta-600);
 
   /* ---------- Extended spacing ---------- */
   --space-18: 4.5rem;
@@ -145,5 +148,8 @@
     --color-muted-foreground: var(--muted-foreground);
     --color-border: var(--border);
     --color-ring: var(--ring);
+    --color-tertiary: var(--color-sand-800);
+    --color-accent-hover: var(--color-terracotta-500);
+    --color-destructive: var(--color-terracotta-400);
   }
 }
