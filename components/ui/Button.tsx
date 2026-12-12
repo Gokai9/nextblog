@@ -3,9 +3,9 @@ import React, { forwardRef } from "react"
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Button variant. "primary" (accent bg), "secondary" (tertiary bg), "ghost" (transparent), "outline" (border only) or "destructive" (red accent). Defaults to "primary". */
-  variant?: "primary" | "secondary" | "ghost" | "outline" | "destructive"
+  variant?: ButtonVariant
   /** Button size. "sm" (px-3 py-1.5 text-sm), "md" (px-4 py-2 text-base) or "lg" (px-6 py-3 text-lg). Defaults to "md". */
-  size?: "sm" | "md" | "lg"
+  size?: ButtonSize
   /** When true, shows a spinner and disables interaction. Defaults to false. */
   loading?: boolean
   /** When true, applies opacity-50 and cursor-not-allowed. Defaults to false. */
@@ -16,15 +16,18 @@ export interface ButtonProps
   className?: string
 }
 
-const VARIANTS: Record<string, string> = {
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "outline" | "destructive"
+export type ButtonSize = "sm" | "md" | "lg"
+
+const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-accent text-white hover:bg-accent-hover",
   secondary: "bg-tertiary text-foreground",
-  ghost: "text-foreground hover:bg-muted",
+  ghost: "bg-transparent text-foreground hover:bg-muted",
   outline: "border border-border text-foreground bg-transparent hover:bg-accent/10",
   destructive: "bg-destructive text-white hover:bg-accent-hover",
 }
 
-const SIZES: Record<string, string> = {
+const SIZES: Record<ButtonSize, string> = {
   sm: "px-3 py-1.5 text-sm",
   md: "px-4 py-2 text-base",
   lg: "px-6 py-3 text-lg",
@@ -64,7 +67,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {
           ...props,
           ref,
-          className: [className, child.props.className]
+          className: [className, classes, child.props.className]
             .filter(Boolean)
             .join(" "),
           disabled: isDisabled,
