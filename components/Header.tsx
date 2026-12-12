@@ -34,7 +34,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 inset-s-0 z-20 w-full border-b border-border bg-background">
-      <div className="mx-auto flex w-full max-w-256.25 flex-wrap items-center justify-between p-4">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between p-4">
         <Link href="/" className="text-xl font-bold text-foreground">
           Sim
         </Link>

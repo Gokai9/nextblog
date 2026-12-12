@@ -8,12 +8,12 @@ export const metadata = meta(
 
 export default function PageHeaderDemo() {
   return (
-    <main className="min-h-screen bg-white text-gray-900 py-20">
+    <main className="min-h-screen bg-background text-foreground py-20">
       <PageHeader
         title="PageHeader Demo"
         description="A presentational page title plus optional description, built on Container."
       />
-      <p className="mt-8 text-gray-600">
+      <p className="mt-8 text-muted-foreground">
         Renders standalone (not yet wired into routes — route wiring happens in Phase 4).
       </p>
     </main>

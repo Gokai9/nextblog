@@ -23,7 +23,7 @@ export default function RootLayout({
     <html lang="id">
       <body className={`${inter.className} flex min-h-screen w-full flex-col bg-white text-gray-900 dark:bg-black dark:text-white`}>
         <Header />
-        <main className="mx-auto w-full max-w-256.25 flex-1 px-4 pt-20">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-20">
           {children}
         </main>
         <Footer />

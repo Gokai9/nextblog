@@ -139,7 +139,7 @@ export function Drawer({
 
   const panelClasses = [
     SIDE_VARIANTS[side],
-    "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-2xl",
+    "bg-background border-border shadow-2xl",
     animationClasses,
     className,
   ]
@@ -179,7 +179,7 @@ export interface DrawerCloseProps {
 
 export function DrawerClose({ className, onClose, children }: DrawerCloseProps) {
   const classes = [
-    "absolute top-2 right-2 z-[61] p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200",
+    "absolute top-2 right-2 z-[61] p-2 text-muted-foreground hover:text-foreground",
     className,
   ]
     .filter(Boolean)
