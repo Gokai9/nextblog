@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Drawer, DrawerClose } from "../../components/ui/Drawer";
+import { Drawer, DrawerClose } from "./ui/Drawer";
 
 const navLinks = [
   { href: "/", label: "Home" },
