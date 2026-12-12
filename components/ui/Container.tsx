@@ -10,8 +10,8 @@ export interface ContainerProps {
   children?: React.ReactNode
 }
 
-const MAX_WIDTH: Record<ContainerSize, string> = {
-  narrow: "max-w-3xl",
+const SIZE_STYLES: Record<ContainerSize, string> = {
+  narrow: "prose max-w-3xl",
   default: "max-w-[var(--container-max)]",
   wide: "max-w-7xl",
 }
@@ -25,7 +25,7 @@ export function Container({
   const classes = [
     "mx-auto",
     "px-4 md:px-6 lg:px-8",
-    MAX_WIDTH[size],
+    SIZE_STYLES[size],
     className,
   ]
     .filter(Boolean)
