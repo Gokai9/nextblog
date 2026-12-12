@@ -25,7 +25,8 @@ describe("PageHeader", () => {
   it("does not render description when not provided", () => {
     render(<PageHeader title="Blog" />)
 
-    expect(screen.queryByText("Read my latest posts")).toBeNull()
+    expect(screen.queryByRole("heading", { level: 1 })).toBeInTheDocument()
+    expect(screen.queryAllByText(/Read my latest posts/i)).toHaveLength(0)
   })
 
   it("applies extra className to the container", () => {
