@@ -50,26 +50,59 @@ export function Drawer({
   children,
 }: DrawerProps) {
   const panelRef = React.useRef<HTMLDivElement>(null)
-  const [entered, setEntered] = React.useState(false)
 
   const prefersReducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
+  // Starts true when motion is reduced so the panel appears in place without a
+  // slide-in frame; otherwise starts false and animates in after mount.
+  const [entered, setEntered] = React.useState(() => prefersReducedMotion)
+  const [exiting, setExiting] = React.useState(false)
+  // Tracks whether the panel has ever been visible, so an initially-closed
+  // drawer stays unmounted while a previously-opened one can slide out on close.
+  const hasBeenEntered = React.useRef(prefersReducedMotion)
+
   const requestClose = React.useCallback(() => {
     onClose?.()
   }, [onClose])
 
-  // Animate the panel in after mount (slide-in), unless motion is reduced.
-  // setState is only ever called inside a requestAnimationFrame callback,
-  // never synchronously in the effect body, to avoid cascading renders.
+  // Animate the panel in after mount (slide-in), and out on close (slide-out),
+  // unless motion is reduced. setState in the open branch runs inside a
+  // requestAnimationFrame callback (never synchronously in the effect body) to
+  // avoid cascading renders; the close branch's synchronous setState is the
+  // intentional trigger of the exit transition. `entered` is deliberately NOT a
+  // dependency, so setEntered(false) cannot re-run this effect and clear the
+  // close timeout.
   React.useEffect(() => {
-    if (!open || prefersReducedMotion) return undefined
-    const id = requestAnimationFrame(() => setEntered(true))
-    return () => cancelAnimationFrame(id)
+    if (open) {
+      if (prefersReducedMotion) {
+        hasBeenEntered.current = true
+        return undefined
+      }
+      const id = requestAnimationFrame(() => {
+        setEntered(true)
+        setExiting(false)
+        hasBeenEntered.current = true
+      })
+      return () => cancelAnimationFrame(id)
+    }
+    // Closing: only animate out if the panel was previously visible. Keep the
+    // panel mounted long enough to slide out, then unmount.
+    if (hasBeenEntered.current) {
+      const id = setTimeout(() => {
+        setEntered(false)
+        setExiting(false)
+      }, 300)
+      setEntered(false)
+      setExiting(true)
+      return () => clearTimeout(id)
+    }
+    return undefined
   }, [open, prefersReducedMotion])
 
-  // Close on ESC key.
+  // Close on ESC key (single document-level listener; the wrapper does not
+  // duplicate Escape handling, so onClose fires once per Escape).
   React.useEffect(() => {
     if (!open || !closeOnEsc) return undefined
     function onKeyDown(event: KeyboardEvent) {
@@ -91,11 +124,11 @@ export function Drawer({
     [closeOnBackdropClick, requestClose],
   )
 
-  if (!open) return null
+  if (!open && !exiting) return null
 
   const animationClasses = prefersReducedMotion
     ? ""
-    : entered ? SIDE_OPEN[side] : SIDE_INITIAL[side]
+    : exiting || !entered ? SIDE_INITIAL[side] : SIDE_OPEN[side]
 
   const portalClasses = [
     "fixed inset-0 z-[50] bg-black/40 backdrop-blur-sm",
@@ -117,11 +150,6 @@ export function Drawer({
     <div
       className="fixed inset-0 z-[60] flex"
       onClick={handleBackdropClick}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && closeOnEsc) {
-          requestClose()
-        }
-      }}
     >
       <div className={portalClasses} aria-hidden="true" />
       <div
@@ -140,15 +168,16 @@ export function Drawer({
 
 Drawer.displayName = "Drawer"
 
-export function DrawerClose({
-  className,
-  onClose,
-  children,
-}: {
+export interface DrawerCloseProps {
+  /** Additional Tailwind classes for the close button. */
   className?: string
+  /** Callback fired when the close button is clicked. */
   onClose?: () => void
+  /** Custom close icon/content. Defaults to an "X" SVG. */
   children?: React.ReactNode
-}) {
+}
+
+export function DrawerClose({ className, onClose, children }: DrawerCloseProps) {
   const classes = [
     "absolute top-2 right-2 z-[61] p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200",
     className,

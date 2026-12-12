@@ -2,6 +2,12 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 import { render, cleanup, screen, fireEvent, waitFor } from "@testing-library/react"
 import Drawer, { DrawerClose } from "./Drawer"
 
+const SIDE_INITIAL_CLASS: Record<"left" | "right" | "bottom", string> = {
+  left: "-translate-x-full",
+  right: "translate-x-full",
+  bottom: "translate-y-full",
+}
+
 describe("Drawer", () => {
   beforeEach(() => {
     vi.stubGlobal(
@@ -64,7 +70,7 @@ describe("Drawer", () => {
 
     const dialog = screen.getByRole("dialog")
     fireEvent.keyDown(dialog, { key: "Escape" })
-    expect(onClose).toHaveBeenCalled()
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it("calls onClose on backdrop click", async () => {
@@ -110,15 +116,25 @@ describe("Drawer", () => {
       const panel = screen.getByRole("dialog")
       const classes = panel.className
 
-      if (side === "left") {
-        expect(classes).toContain("-translate-x-full")
-      } else if (side === "right") {
-        expect(classes).toContain("translate-x-full")
-      } else {
-        expect(classes).toContain("translate-y-full")
-      }
+      expect(classes).toContain(SIDE_INITIAL_CLASS[side])
     },
   )
+
+  it("slides out on close before unmounting", async () => {
+    const { rerender } = render(<Drawer open side="left">Content</Drawer>)
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument())
+    // Let the enter animation frame fire so the panel counts as "entered".
+    await new Promise((resolve) => requestAnimationFrame(resolve))
+
+    rerender(<Drawer open={false} side="left">Content</Drawer>)
+    // Still mounted while exiting, with the slide-out (initial) class.
+    const dialog = screen.getByRole("dialog")
+    expect(dialog.className).toContain(SIDE_INITIAL_CLASS.left)
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), {
+      timeout: 1000,
+    })
+  })
 
   it("omits animation classes when prefers-reduced-motion is set", () => {
     const matchMedia = vi.fn((query: string) => ({
