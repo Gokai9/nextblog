@@ -38,7 +38,7 @@ export function Avatar({
   size = "md",
   className,
 }: AvatarProps) {
-  const { dim, text, px } = SIZE[size as AvatarSize]
+  const { dim, text, px } = SIZE[size ?? "md"]
   const baseImage = `rounded-full object-cover shrink-0 ${dim}`
 
   if (src) {
