@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /*
  * Design tokens — Phase 1-1: UI Redesign design system (warm neutral palette).
