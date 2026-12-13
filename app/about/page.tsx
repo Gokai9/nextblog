@@ -1,6 +1,9 @@
 import Me from "../../components/Me";
 import AboutSection from "../../components/AboutSection";
 import SkillsSection from "../../components/SkillsSection";
+import Footer from "../../components/Footer";
+import Container from "../../components/ui/Container";
+import PageHeader from "../../components/ui/PageHeader";
 import meta from "../../components/helper/metadata";
 
 export const metadata = meta("About", "Do you want to know about me");
@@ -9,16 +12,14 @@ export const metadata = meta("About", "Do you want to know about me");
 export default function About() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="container mx-auto px-6 py-10">
-        <h1 className="text-4xl font-semibold text-center text-primary mb-8">About Me</h1>
+      <Container as="main" className="py-10">
+        <PageHeader title="About Me" size="narrow" />
 
         <AboutSection />
         <SkillsSection />
-      </main>
+      </Container>
       <Me />
-      <footer className="text-foreground text-center py-4">
-        <p>&copy; {new Date().getFullYear()} Sim. All rights reserved.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
