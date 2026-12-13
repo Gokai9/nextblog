@@ -1,4 +1,4 @@
-import Card from "../../components/ui/Card";
+import Card from "./ui/Card";
 
 const DEFAULT_BIO =
   "I am a passionate Software Engineer with a deep interest in Web Development and Machine Learning. " +

@@ -1,6 +1,6 @@
 import Me from "../componets/Me";
-import AboutSection from "../componets/AboutSection";
-import SkillsSection from "../componets/SkillsSection";
+import AboutSection from "../../components/AboutSection";
+import SkillsSection from "../../components/SkillsSection";
 import meta from "../componets/helper/metadata";
 
 export const metadata = meta("About", "Do you want to know about me");
