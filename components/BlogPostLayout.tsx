@@ -62,8 +62,8 @@ export default function BlogPostLayout({
               {post.category.map((category) => (
                 <li key={category}>
                   <a
-                    href="#"
-                    className="text-primary hover:underline"
+                    href={`/blog?category=${category}`}
+                    className="text-primary hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     {category}
                   </a>

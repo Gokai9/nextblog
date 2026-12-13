@@ -17,7 +17,7 @@ export default function BlogList({ posts }: BlogListProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("All")
   const [currentPage, setCurrentPage] = useState(1)
-  const postsPerPage = 2
+  const POSTS_PER_PAGE = 2
 
   const categories = useMemo(() => getCategories(posts), [posts])
 
@@ -27,8 +27,8 @@ export default function BlogList({ posts }: BlogListProps) {
   )
 
   const { items: paginatedPosts, totalPages } = useMemo(
-    () => paginatePosts(filteredPosts, currentPage, postsPerPage),
-    [filteredPosts, currentPage, postsPerPage]
+    () => paginatePosts(filteredPosts, currentPage, POSTS_PER_PAGE),
+    [filteredPosts, currentPage, POSTS_PER_PAGE]
   )
 
   const goToPage = (nextPage: number) => {
@@ -50,7 +50,7 @@ export default function BlogList({ posts }: BlogListProps) {
             setSearchQuery(e.target.value)
             setCurrentPage(1)
           }}
-          className="w-full p-2 border border-border rounded-md text-foreground"
+          className="w-full p-2 border border-border rounded-md text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         />
       </div>
 
@@ -63,7 +63,7 @@ export default function BlogList({ posts }: BlogListProps) {
             setCategoryFilter(e.target.value)
             setCurrentPage(1)
           }}
-          className="p-2 border border-border rounded-md"
+          className="p-2 border border-border rounded-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {categories.map((category) => (
             <option key={category} value={category}>
@@ -88,7 +88,7 @@ export default function BlogList({ posts }: BlogListProps) {
         <button
           onClick={() => goToPage(currentPage - 1)}
           disabled={currentPage === 1}
-          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50"
+          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Previous
         </button>
@@ -98,7 +98,7 @@ export default function BlogList({ posts }: BlogListProps) {
         <button
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages || totalPages === 0}
-          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50"
+          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Next
         </button>

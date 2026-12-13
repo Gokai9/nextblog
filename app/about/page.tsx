@@ -8,15 +8,15 @@ export const metadata = meta("About", "Do you want to know about me");
 // pages/about.js
 export default function About() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <main className="container mx-auto px-6 py-10">
-        <h1 className="text-4xl font-semibold text-center text-blue-400 mb-8">About Me</h1>
+        <h1 className="text-4xl font-semibold text-center text-primary mb-8">About Me</h1>
 
         <AboutSection />
         <SkillsSection />
       </main>
       <Me />
-      <footer className="text-white text-center py-4">
+      <footer className="text-foreground text-center py-4">
         <p>&copy; {new Date().getFullYear()} Sim. All rights reserved.</p>
       </footer>
     </div>

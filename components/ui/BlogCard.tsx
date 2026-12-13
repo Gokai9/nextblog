@@ -3,7 +3,7 @@ import { Post } from "@/data/posts"
 import Card from "./Card"
 import Badge from "./Badge"
 
-interface BlogCardProps {
+export interface BlogCardProps {
   post: Post
 }
 
@@ -17,15 +17,15 @@ export default function BlogCard({ post }: BlogCardProps) {
         <Card.Title>
           <Link
             href={`/blog/${post.slug}`}
-            className="text-primary hover:underline"
+            className="text-primary hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             {post.title}
           </Link>
         </Card.Title>
-        <p className="text-sm text-muted">{post.date}</p>
+        <p className="text-sm text-muted-foreground">{post.date}</p>
       </Card.Header>
       <Card.Body className="flex-1 flex flex-col gap-2">
-        <p className="text-muted">{post.description}</p>
+        <p className="text-muted-foreground">{post.description}</p>
       </Card.Body>
       <Card.Footer className="gap-2">
         {post.category.map((category) => (
