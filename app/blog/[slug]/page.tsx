@@ -2,6 +2,7 @@ import { PostSource } from "@/data/posts";
 import { notFound } from "next/navigation";
 import BlogPostLayout from "@/components/BlogPostLayout";
 import { Metadata } from "next";
+import Container from "@/components/ui/Container";
 import Me from "@/components/Me";
 
 export async function generateMetadata(
@@ -29,9 +30,12 @@ export default async function Page({ params }: {
   if (!post) return notFound();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center mt-4 bg-background text-foreground font-sans antialiased">
+    <Container
+      as="main"
+      className="min-h-screen flex flex-col items-center justify-center mt-4 bg-background text-foreground font-sans antialiased dark:bg-black dark:text-white"
+    >
       <BlogPostLayout post={post} posts={posts} />
       <Me />
-    </main>
+    </Container>
   );
 }

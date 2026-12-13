@@ -7,6 +7,11 @@ import {
   sortPostsByDate,
 } from "@/data/posts/blog-model"
 import BlogCard from "@/components/ui/BlogCard"
+import Button from "@/components/ui/Button"
+import Container from "@/components/ui/Container"
+import Input from "@/components/ui/Input"
+import PageHeader from "@/components/ui/PageHeader"
+import Select from "@/components/ui/Select"
 import { useMemo, useState } from "react"
 
 export interface BlogListProps {
@@ -36,41 +41,35 @@ export default function BlogList({ posts }: BlogListProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="text-4xl font-bold text-center mb-6">My Blog</h1>
+    <Container as="main" className="py-10">
+      <PageHeader title="My Blog" />
 
-      {/* Search */}
-      <div className="mb-4">
-        <input
-          aria-label="Search posts"
-          type="text"
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <Input
+          id="blog-search"
+          label="Search posts"
           placeholder="Search posts..."
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value)
             setCurrentPage(1)
           }}
-          className="w-full p-2 border border-border rounded-md text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         />
-      </div>
-
-      {/* Category filter */}
-      <div className="mb-4">
-        <select
-          aria-label="Category filter"
+        <Select
+          id="blog-category"
+          label="Category filter"
           value={categoryFilter}
           onChange={(e) => {
             setCategoryFilter(e.target.value)
             setCurrentPage(1)
           }}
-          className="p-2 border border-border rounded-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {categories.map((category) => (
             <option key={category} value={category}>
               {category === "All" ? "All Categories" : category}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {/* Blog posts */}
@@ -85,25 +84,23 @@ export default function BlogList({ posts }: BlogListProps) {
 
       {/* Pagination */}
       <div className="flex justify-between mt-8">
-        <button
+        <Button
           onClick={() => goToPage(currentPage - 1)}
           disabled={currentPage === 1}
-          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Previous
-        </button>
+        </Button>
         <span className="flex items-center">
           Page {currentPage} of {totalPages}
         </span>
-        <button
+        <Button
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages || totalPages === 0}
-          className="bg-primary text-primary-foreground p-2 rounded-md disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Next
-        </button>
+        </Button>
       </div>
-    </div>
+    </Container>
   )
 }
 
