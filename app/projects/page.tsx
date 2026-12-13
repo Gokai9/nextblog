@@ -1,5 +1,5 @@
 import { projectsData } from "@/data/projectsData"
-import Project from "../componets/Project"
+import ProjectCard from "../componets/ProjectCard"
 import { ProjectType } from "@/data/type"
 import meta from "../componets/helper/metadata"
 
@@ -11,7 +11,7 @@ export default function Projects() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {projectsData.map((project:ProjectType) => {
                     return (
-                        <Project key={project.id} project={project}/>
+                        <ProjectCard key={project.id} project={project}/>
                     )
                 })}
           </div>
