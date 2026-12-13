@@ -11,7 +11,7 @@ export default function BlogCard({ post }: BlogCardProps) {
   return (
     <Card
       variant="interactive"
-      className="flex flex-col h-full transition-transform duration-200 active:scale-95"
+      className="flex flex-col h-full transition-transform duration-200 active:scale-95 hover:shadow-strong"
     >
       <Card.Header className="flex flex-col gap-2">
         <Card.Title>
