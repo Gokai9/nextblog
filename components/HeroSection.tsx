@@ -20,7 +20,7 @@ export default function HeroSection({
       <p className="text-xl mb-8">{intro}</p>
       <Link
         href={ctaHref}
-        className="bg-primary text-primary-foreground px-6 py-3 rounded-full hover:bg-accent-hover transition-colors duration-200 ease-out"
+        className="bg-primary text-primary-foreground px-6 py-3 rounded-full hover:bg-accent-hover transition-colors duration-200 ease-out motion-reduce:transition-none"
       >
         {ctaLabel}
       </Link>
