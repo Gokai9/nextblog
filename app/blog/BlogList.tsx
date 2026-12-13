@@ -4,6 +4,7 @@ import {
   filterPosts,
   getCategories,
   paginatePosts,
+  sortPostsByDate,
 } from "@/data/posts/blog-model"
 import BlogCard from "@/components/ui/BlogCard"
 import { useMemo, useState } from "react"
@@ -21,7 +22,7 @@ export default function BlogList({ posts }: BlogListProps) {
   const categories = useMemo(() => getCategories(posts), [posts])
 
   const filteredPosts = useMemo(
-    () => filterPosts(posts, searchQuery, categoryFilter),
+    () => sortPostsByDate(filterPosts(posts, searchQuery, categoryFilter)),
     [posts, searchQuery, categoryFilter]
   )
 
