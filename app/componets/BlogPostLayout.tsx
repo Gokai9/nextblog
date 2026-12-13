@@ -13,7 +13,18 @@ export interface BlogPostLayoutProps {
   relatedCount?: number;
 }
 
-const DEFAULT_RELATED_COUNT = 3;
+export const DEFAULT_RELATED_COUNT = 3;
+
+function SidebarCard({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Card variant="elevated" className="p-6">
+      <h2 className="text-xl font-semibold text-foreground mb-4">{title}</h2>
+      {children}
+    </Card>
+  );
+}
+
+SidebarCard.displayName = "SidebarCard";
 
 export default function BlogPostLayout({
   post,
@@ -46,10 +57,7 @@ export default function BlogPostLayout({
 
         {/* Sidebar Section */}
         <aside className="lg:w-1/3 w-full flex flex-col gap-6">
-          <Card variant="elevated" className="p-6">
-            <h2 className="text-xl font-semibold text-foreground mb-4">
-              Kategori
-            </h2>
+          <SidebarCard title="Kategori">
             <ul className="space-y-2">
               {post.category.map((category) => (
                 <li key={category}>
@@ -62,25 +70,22 @@ export default function BlogPostLayout({
                 </li>
               ))}
             </ul>
-          </Card>
+          </SidebarCard>
 
-          <Card variant="elevated" className="p-6">
-            <h2 className="text-xl font-semibold text-foreground mb-4">
-              Postingan Terbaru
-            </h2>
+          <SidebarCard title="Postingan Terbaru">
             <ul className="space-y-2">
-              {related.map((sh) => (
-                <li key={sh.slug}>
+              {related.map((relatedPost) => (
+                <li key={relatedPost.slug}>
                   <Link
-                    href={`/blog/${sh.slug}`}
+                    href={`/blog/${relatedPost.slug}`}
                     className="text-muted-foreground hover:text-primary hover:underline"
                   >
-                    {sh.title}
+                    {relatedPost.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          </Card>
+          </SidebarCard>
         </aside>
       </div>
     </div>

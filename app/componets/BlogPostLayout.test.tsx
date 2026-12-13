@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import BlogPostLayout from "./BlogPostLayout";
+import BlogPostLayout, { DEFAULT_RELATED_COUNT } from "./BlogPostLayout";
 
 vi.mock("@/data/mdx/Layout", () => ({
   Layout: ({ children }: { children: unknown }) => (
@@ -73,10 +73,11 @@ describe("BlogPostLayout", () => {
     expect(screen.getByText("Postingan Terbaru")).toBeInTheDocument();
     // Related posts are rendered as links; the current post is excluded.
     const relatedLinks = screen.getAllByRole("link", { name: /^Title /i });
-    expect(relatedLinks.length).toBeLessThanOrEqual(3);
+    expect(relatedLinks.length).toBeLessThanOrEqual(DEFAULT_RELATED_COUNT);
+    // Current post's slug must never appear among related-post hrefs.
     expect(
-      relatedLinks.map((link) => link.textContent),
-    ).not.toContain("Judul Postingan");
+      relatedLinks.map((link) => link.getAttribute("href")),
+    ).not.toContain(`/blog/${post.slug}`);
   });
 
   it("responsive sidebar collapse: stacked on mobile, two columns on lg", () => {
