@@ -1,14 +1,15 @@
 import { PostSource } from "@/data/posts";
 import { notFound } from "next/navigation";
-import BlogPostLayout from "@/app/componets/BlogPostLayout";
+import BlogPostLayout from "@/components/BlogPostLayout";
 import { Metadata } from "next";
 import Me from "@/app/componets/Me";
 
 export async function generateMetadata(
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ): Promise<Metadata> {
   // read route params
-  const post = await PostSource.getPost(params.slug);
+  const { slug } = await params;
+  const post = await PostSource.getPost(slug);
   return {
     title: post?.title,
     description: post?.description,
@@ -21,8 +22,9 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }: {
-  params: { slug: string } }) {
-  const post = await PostSource.getPost(params.slug);
+  params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await PostSource.getPost(slug);
   const posts = await PostSource.getPosts();
   if (!post) return notFound();
 
