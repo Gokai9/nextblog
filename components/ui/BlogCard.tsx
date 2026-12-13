@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Post } from "@/data/posts"
-import Card from "./ui/Card"
-import Badge from "./ui/Badge"
+import Card from "./Card"
+import Badge from "./Badge"
 
 interface BlogCardProps {
   post: Post

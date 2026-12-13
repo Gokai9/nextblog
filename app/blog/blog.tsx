@@ -7,7 +7,7 @@ import {
   getCategories,
   type PaginatedResult,
 } from "@/data/posts/blog-model";
-import BlogCard from "../../components/BlogCard";
+import BlogCard from "../../components/ui/BlogCard";
 import { useState, useMemo } from "react";
 
 export default function Blog({
