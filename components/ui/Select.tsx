@@ -58,7 +58,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           name={name}
           disabled={disabled}
           required={required}
-          className={`${base} ${className ?? ""}`}
+          className={[base, className].filter(Boolean).join(" ")}
           aria-describedby={
             describedby.length ? describedby.join(" ") : undefined
           }

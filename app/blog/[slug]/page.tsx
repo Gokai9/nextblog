@@ -32,7 +32,7 @@ export default async function Page({ params }: {
   return (
     <Container
       as="main"
-      className="min-h-screen flex flex-col items-center justify-center mt-4 bg-background text-foreground font-sans antialiased dark:bg-black dark:text-white"
+      className="min-h-screen flex flex-col items-center justify-center mt-4 bg-background text-foreground font-sans antialiased"
     >
       <BlogPostLayout post={post} posts={posts} />
       <Me />
