@@ -16,11 +16,11 @@ export default function HeroSection({
 }: HeroSectionProps) {
   return (
     <section className="flex flex-col items-center justify-center h-screen text-center px-4">
-      <h1 className="text-5xl font-bold text-blue-400 mb-4">{heading}</h1>
+      <h1 className="text-5xl font-bold text-primary mb-4">{heading}</h1>
       <p className="text-xl mb-8">{intro}</p>
       <Link
         href={ctaHref}
-        className="bg-blue-500 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition duration-300"
+        className="bg-primary text-primary-foreground px-6 py-3 rounded-full hover:bg-accent-hover transition duration-300"
       >
         {ctaLabel}
       </Link>

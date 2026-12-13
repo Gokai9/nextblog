@@ -1,5 +1,5 @@
 import Me from "./componets/Me";
-import HeroSection from "./componets/HeroSection";
+import HeroSection from "../components/HeroSection";
 
 export default async function Home() {
   return (
