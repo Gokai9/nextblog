@@ -7,6 +7,7 @@ const nextblogPlugin = {
   rules: {
     'no-banned-tailwind-values': nextblogRules.rules['no-banned-tailwind-values'],
     'no-hardcoded-colors': nextblogRules.rules['no-hardcoded-colors'],
+    'no-wrong-component-location': nextblogRules.rules['no-wrong-component-location'],
   },
 };
 
@@ -29,6 +30,7 @@ export default defineConfig([
       // no-hardcoded-colors is scoped to components/ below (design-system boundary).
       // Route pages and app/componets/ are legacy Phase-4 scope, not yet migrated.
       'nextblog/no-hardcoded-colors': 'off',
+      'nextblog/no-wrong-component-location': 'error',
     },
   },
   {

@@ -1,4 +1,4 @@
-import meta from "../componets/helper/metadata";
+import meta from "../../components/helper/metadata";
 import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata = meta(

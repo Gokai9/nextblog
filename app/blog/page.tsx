@@ -1,18 +1,14 @@
 // layout.tsx - Stays as Server Component
 
-import Blog from "@/app/blog/blog"
-import meta from "../componets/helper/metadata";
-import { PostSource } from "@/data/posts";
+import BlogList from "@/app/blog/BlogList"
+import { PostSource } from "@/data/posts"
+import { sortPostsByDate } from "@/data/posts/blog-model"
+import meta from "../../components/helper/metadata"
 
 export const metadata = meta("Blogs", "Programming Blogs")
 
-const Blogs = async() => {
-  const posts = await PostSource.getPosts();
-  return (
-    // Do what you need to do
-    <>
-      <Blog posts={posts}/>
-    </>
-  )
+export default async function BlogsPage() {
+  const posts = await PostSource.getPosts()
+  const sortedPosts = sortPostsByDate(posts)
+  return <BlogList posts={sortedPosts} />
 }
- export default Blogs;

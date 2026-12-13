@@ -1,4 +1,5 @@
-import { defineConfig } from "vitest/config"
+import path from "node:path";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
@@ -7,4 +8,9 @@ export default defineConfig({
     setupFiles: "./tests/setup.ts",
     include: ["**/*.test.ts", "**/*.test.tsx"],
   },
-})
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "."),
+    },
+  },
+});
