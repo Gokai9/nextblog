@@ -33,3 +33,6 @@ jobs:
 
       - name: Tests
         run: pnpm test
+
+      - name: Visual regression
+        run: pnpm test:visual

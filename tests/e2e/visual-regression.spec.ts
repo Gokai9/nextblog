@@ -1,19 +1,22 @@
-import { test } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 /**
- * Visual regression baseline for the current (pre-redesign) state.
+ * Visual regression verification.
  *
- * Captures one full-page screenshot per combination of:
+ * Compares one full-page screenshot per combination of:
  *   routes (5) × viewports (4) × themes (2) = 40 screenshots
  *
- * Screenshots are written to tests/e2e/screenshots/baseline/<route>/<width>w-<theme>.png
- * and committed as the baseline to compare against after the design system is applied.
+ * Each screenshot is compared against the committed baseline at
+ * tests/e2e/screenshots/baseline/<route>-<width>w-<theme>.png. Any
+ * unintended difference fails the run.
+ *
+ * Themes are applied via `prefers-color-scheme` (light / dark).
  */
 
 type Theme = "light" | "dark";
 
 type Route = {
-  /** File-system friendly name used for the screenshot directory. */
+  /** File-system friendly name used for the baseline directory. */
   readonly name: string;
   readonly path: string;
 };
@@ -43,28 +46,54 @@ const VIEWPORTS: ViewportSize[] = [
 
 const THEMES: Theme[] = ["light", "dark"];
 
-function screenshotPath(route: Route, size: ViewportSize, theme: Theme): string {
-  return `tests/e2e/screenshots/baseline/${route.name}/${size.widthPx}w-${theme}.png`;
+/**
+ * Waits until the page layout height stops changing, so screenshots are
+ * deterministic. This catches late layout shifts (web-font swap after
+ * `document.fonts.ready`, lazy images, hydration-driven reflow) that
+ * `networkidle` does not flush.
+ */
+async function waitForStableHeight(page: import("@playwright/test").Page): Promise<void> {
+  let previous = -1;
+  let stableReadings = 0;
+  while (stableReadings < 2) {
+    const current = await page.evaluate(() => document.documentElement.scrollHeight);
+    stableReadings = current === previous ? stableReadings + 1 : 0;
+    previous = current;
+    await page.waitForTimeout(100);
+  }
 }
 
-test.describe("visual regression baseline", () => {
+function snapshotName(route: Route, size: ViewportSize, theme: Theme): string {
+  // Playwright requires screenshot names to carry a `.png`/`.webp` extension.
+  // Slashes are sanitised to dashes, so keep the name flat and unambiguous:
+  // <route>-<width>w-<theme>.png
+  return `${route.name}-${size.widthPx}w-${theme}.png`;
+}
+
+test.describe("visual regression", () => {
   for (const route of ROUTES) {
     test.describe(route.name, () => {
       for (const size of VIEWPORTS) {
         test.describe(`${size.widthPx}w`, () => {
           for (const theme of THEMES) {
-            test.describe(theme, () => {
-              test.use({
-                viewport: { width: size.widthPx, height: size.heightPx },
-                colorScheme: theme,
-              });
+            test.use({
+              viewport: { width: size.widthPx, height: size.heightPx },
+              colorScheme: theme,
+            });
 
-              test(`captures baseline screenshot ${route.name} @ ${size.widthPx}w ${theme}`, async ({ page }) => {
-                await page.goto(route.path, { waitUntil: "networkidle" });
-                await page.screenshot({
-                  fullPage: true,
-                  path: screenshotPath(route, size, theme),
-                });
+            test(`matches baseline ${route.name} @ ${size.widthPx}w ${theme}`, async ({ page }) => {
+              await page.goto(route.path, { waitUntil: "networkidle" });
+              // Wait for web fonts (next/font Inter) to finish loading, then for
+              // the resulting layout reflow to settle, so text line-wrapping is
+              // stable across runs. Without this, font-swap (FOUT) changes
+              // paragraph wrapping non-deterministically; only long pages such as
+              // the blog post are sensitive enough to flip a wrap boundary.
+              await page.evaluate(async () => {
+                await document.fonts.ready;
+              });
+              await waitForStableHeight(page);
+              await expect(page).toHaveScreenshot(snapshotName(route, size, theme), {
+                fullPage: true,
               });
             });
           }
