@@ -15,7 +15,7 @@ export function Badge({
   children,
 }: BadgeProps) {
   const variants = {
-    default: "bg-accent text-white",
+    default: "bg-accent text-primary-foreground",
     outline: "border border-border text-foreground bg-transparent",
     soft: "bg-accent/10 text-accent border border-accent/20",
   };

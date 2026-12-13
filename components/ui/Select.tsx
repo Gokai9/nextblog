@@ -39,7 +39,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
       "disabled:bg-muted disabled:text-muted-foreground",
       "disabled:opacity-50 disabled:cursor-not-allowed",
       "focus:border-ring focus:ring-1 focus:ring-ring outline-none",
-      "transition-colors",
+      "transition-colors duration-200 ease-out",
       "pl-4 pr-4 py-2",
     ]
       .filter(Boolean)

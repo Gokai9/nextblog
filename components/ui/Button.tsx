@@ -20,11 +20,11 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "outline" | "des
 export type ButtonSize = "sm" | "md" | "lg"
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-hover",
+  primary: "bg-accent text-primary-foreground hover:bg-accent-hover",
   secondary: "bg-tertiary text-foreground",
   ghost: "bg-transparent text-foreground hover:bg-muted",
   outline: "border border-border text-foreground bg-transparent hover:bg-accent/10",
-  destructive: "bg-destructive text-white hover:bg-accent-hover",
+  destructive: "bg-destructive text-primary-foreground hover:bg-accent-hover",
 }
 
 const SIZES: Record<ButtonSize, string> = {
@@ -48,7 +48,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const classes = [
-      "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
+      "inline-flex items-center justify-center rounded-md font-medium transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
       VARIANTS[variant],
       SIZES[size],
       className,

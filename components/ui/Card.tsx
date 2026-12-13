@@ -102,7 +102,7 @@ export interface CardDescriptionProps
 }
 
 function CardDescription({ className, ...props }: CardDescriptionProps) {
-  const classes = ["text-sm text-muted", className]
+  const classes = ["text-sm text-muted-foreground", className]
     .filter(Boolean)
     .join(" ")
   return <p className={classes} {...props} />

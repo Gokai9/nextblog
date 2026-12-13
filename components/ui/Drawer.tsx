@@ -23,9 +23,9 @@ export interface DrawerProps {
 type DrawerSide = "left" | "right" | "bottom"
 
 const SIDE_VARIANTS: Record<DrawerSide, string> = {
-  left: "fixed top-0 left-0 h-full w-full max-w-xs z-[60] transform transition duration-300 ease-out",
-  right: "fixed top-0 right-0 h-full w-full max-w-xs z-[60] transform transition duration-300 ease-out",
-  bottom: "fixed bottom-0 left-0 right-0 h-[50vh] z-[60] transform transition duration-300 ease-out",
+  left: "fixed top-0 left-0 h-full w-full max-w-xs z-[60] transform transition duration-200 ease-out",
+  right: "fixed top-0 right-0 h-full w-full max-w-xs z-[60] transform transition duration-200 ease-out",
+  bottom: "fixed bottom-0 left-0 right-0 h-[50vh] z-[60] transform transition duration-200 ease-out",
 }
 
 const SIDE_INITIAL: Record<DrawerSide, string> = {
