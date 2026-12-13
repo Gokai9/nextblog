@@ -1,7 +1,7 @@
 import { projectsData } from "@/data/projectsData"
 import ProjectCard from "../../components/ProjectCard"
 import { ProjectType } from "@/data/type"
-import meta from "../componets/helper/metadata"
+import meta from "../../components/helper/metadata"
 
 export default function Projects() {
     return (

@@ -65,9 +65,26 @@ function createNoHardcodedColors(context) {
   };
 }
 
+// File location: shared components must live in components/ (page sections)
+// or components/ui/ (design-system primitives), never in the legacy misspelled
+// app/componets/ folder. Mechanical check on file path.
+function createNoWrongComponentLocation(context) {
+  const filename = context.filename || '';
+  if (!filename.includes('app/componets/')) return {};
+  return {
+    Program(node) {
+      context.report({
+        node,
+        message: "Component files must not live in app/componets/ (misspelled legacy folder). Move to components/ (page sections) or components/ui/ (design-system primitives).",
+      });
+    },
+  };
+}
+
 module.exports = {
   rules: {
     'no-banned-tailwind-values': { create: createNoBannedValues },
     'no-hardcoded-colors': { create: createNoHardcodedColors },
+    'no-wrong-component-location': { create: createNoWrongComponentLocation },
   },
 };

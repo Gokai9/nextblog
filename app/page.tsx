@@ -1,4 +1,4 @@
-import Me from "./componets/Me";
+import Me from "../components/Me";
 import HeroSection from "../components/HeroSection";
 
 export default async function Home() {

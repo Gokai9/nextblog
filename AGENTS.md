@@ -17,7 +17,7 @@ Personal blog/portfolio. Next.js 16.5 (App Router), React 19, MDX (`@next/mdx`),
 ## Layout
 
 - `app/` — App Router routes: `page.tsx` (home), `layout.tsx` (root), `about/`, `blog/`, `blog/[slug]/`, `projects/`
-- `app/componets/` — components (Footer, Nav, Me, …). Misspelled folder inside `app/`; harmless since it has no `page.tsx`, but it's where components live. Path alias `@/*` → repo root (`tsconfig.json`); imports use `@/app/...`, `@/data/...`
+- `app/componets/` — removed (misspelled legacy folder). Components now live in `components/` (page sections) and `components/ui/` (design-system primitives). Path alias `@/*` → repo root (`tsconfig.json`); imports use `@/app/...`, `@/data/...`
 - `data/posts/` — post model (`index.ts` exports `Post`), pure functions (`blog-model.ts`, `select-related-posts.ts`), tests colocated (`*.test.ts`)
 - `data/posts/source-fs.ts` — reads `.mdx` posts from `POSTS_DIR` (default `./data/mdxblog/`); `server-only`, cached by directory mtime
 - `data/mdx/` — MDX rendering components (Layout, A, Code, H1); `mdx-components.tsx` at root is the MDX component map

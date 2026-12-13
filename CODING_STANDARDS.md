@@ -23,4 +23,4 @@ See `AGENTS.md` for operational conventions (package manager, Next.js version, l
 ## File location
 
 - Route pages: `app/<route>/page.tsx` and `app/layout.tsx`.
-- Shared components: `app/componets/` (existing misspelled folder, documented in AGENTS.md) or `components/ui/` for new design-system primitives.
+- Shared components: `components/` for page sections, `components/ui/` for new design-system primitives. Never `app/componets/` (misspelled legacy folder — enforced by `nextblog/no-wrong-component-location`).

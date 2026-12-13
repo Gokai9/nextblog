@@ -3,7 +3,7 @@
 import BlogList from "@/app/blog/BlogList"
 import { PostSource } from "@/data/posts"
 import { sortPostsByDate } from "@/data/posts/blog-model"
-import meta from "../componets/helper/metadata"
+import meta from "../../components/helper/metadata"
 
 export const metadata = meta("Blogs", "Programming Blogs")
 

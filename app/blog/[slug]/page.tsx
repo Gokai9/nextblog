@@ -2,7 +2,7 @@ import { PostSource } from "@/data/posts";
 import { notFound } from "next/navigation";
 import BlogPostLayout from "@/components/BlogPostLayout";
 import { Metadata } from "next";
-import Me from "@/app/componets/Me";
+import Me from "@/components/Me";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> }
