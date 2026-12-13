@@ -54,7 +54,7 @@ const Input = forwardRef<
       "disabled:bg-muted disabled:text-muted-foreground",
       "disabled:opacity-50 disabled:cursor-not-allowed",
       "focus:border-ring focus:ring-1 focus:ring-ring outline-none",
-      "transition-colors",
+      "transition-colors duration-200 ease-out motion-reduce:transition-none",
     ]
       .filter(Boolean)
       .join(" ")

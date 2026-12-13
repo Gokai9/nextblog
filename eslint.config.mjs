@@ -8,6 +8,7 @@ const nextblogPlugin = {
     'no-banned-tailwind-values': nextblogRules.rules['no-banned-tailwind-values'],
     'no-hardcoded-colors': nextblogRules.rules['no-hardcoded-colors'],
     'no-wrong-component-location': nextblogRules.rules['no-wrong-component-location'],
+    'no-destructive-hover-accent': nextblogRules.rules['no-destructive-hover-accent'],
   },
 };
 
@@ -31,6 +32,9 @@ export default defineConfig([
       // Route pages and app/componets/ are legacy Phase-4 scope, not yet migrated.
       'nextblog/no-hardcoded-colors': 'off',
       'nextblog/no-wrong-component-location': 'error',
+      // A destructive variant must deepen its own destructive tone on hover,
+      // never shift to a different accent color.
+      'nextblog/no-destructive-hover-accent': 'error',
     },
   },
   {

@@ -12,7 +12,7 @@ Personal blog/portfolio. Next.js 16.5 (App Router), React 19, MDX (`@next/mdx`),
 
 ## Lint
 
-`pnpm lint` runs `eslint . --cache` against the flat `eslint.config.mjs`. Working verification: `pnpm lint`, `tsc --noEmit` (or `pnpm build`) + `pnpm test`.
+`pnpm lint` runs `eslint . --cache` against the flat `eslint.config.mjs`. Working verification: `pnpm lint`, `tsc --noEmit` (or `pnpm build`) + `pnpm test`. Coding standards (judgement calls no linter checks): `CODING_STANDARDS.md`.
 
 ## Layout
 
