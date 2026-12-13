@@ -131,7 +131,7 @@ export function Drawer({
     : exiting || !entered ? SIDE_INITIAL[side] : SIDE_OPEN[side]
 
   const portalClasses = [
-    "fixed inset-0 z-[50] bg-black/40 backdrop-blur-sm",
+    "fixed inset-0 z-[50] bg-foreground/20 backdrop-blur-sm",
     closeOnBackdropClick ? "cursor-pointer" : "",
   ]
     .filter(Boolean)
