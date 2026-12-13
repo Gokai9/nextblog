@@ -7,7 +7,7 @@ import {
   getCategories,
   type PaginatedResult,
 } from "@/data/posts/blog-model";
-import EachBlog from "../componets/EachBlog";
+import BlogCard from "../../components/BlogCard";
 import { useState, useMemo } from "react";
 
 export default function Blog({
@@ -79,7 +79,7 @@ export default function Blog({
         {/* Blog Posts */}
         <div className="space-y-8">
           {paginatedPosts.map((post) => (
-            <EachBlog key={post.slug} post={post} />
+            <BlogCard key={post.slug} post={post} />
           ))}
         </div>
 
