@@ -24,7 +24,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   secondary: "bg-tertiary text-foreground",
   ghost: "bg-transparent text-foreground hover:bg-muted",
   outline: "border border-border text-foreground bg-transparent hover:bg-accent/10",
-  destructive: "bg-destructive text-primary-foreground hover:bg-accent-hover",
+  destructive: "bg-destructive text-primary-foreground hover:bg-destructive-hover",
 }
 
 const SIZES: Record<ButtonSize, string> = {

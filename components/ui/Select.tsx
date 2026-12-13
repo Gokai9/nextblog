@@ -34,7 +34,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
     if (error) describedby.push(`${inputId}-error`)
 
     const base = [
-      "block w-full rounded-xl border bg-primary text-primary",
+      "block w-full rounded-xl border bg-primary text-primary-foreground",
       `border-${hasError ? "destructive" : "border"}`,
       "disabled:bg-muted disabled:text-muted-foreground",
       "disabled:opacity-50 disabled:cursor-not-allowed",
