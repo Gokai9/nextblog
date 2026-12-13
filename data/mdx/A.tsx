@@ -5,7 +5,7 @@ export const A: MDXComponents = {
     return (
       <a
         {...props}
-        className="underline hover:text-blue-600 duration-100"
+        className="underline hover:text-primary transition-colors duration-200 ease-out motion-reduce:transition-none"
         target="_blank"
       >
         {children}

@@ -17,7 +17,7 @@ function NavLink({ link, isActive }: { link: { href: string; label: string }; is
     <Link
       href={link.href}
       aria-current={isActive ? "page" : undefined}
-      className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+      className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ease-out motion-reduce:transition-none ${
         isActive
           ? "bg-primary text-primary-foreground"
           : "text-muted-foreground hover:bg-tertiary"
