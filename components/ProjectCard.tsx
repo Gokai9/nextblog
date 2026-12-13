@@ -1,7 +1,7 @@
 import Link from "next/link"
-import { ProjectType } from "../../data/type"
-import Card from "../../components/ui/Card"
-import Button from "../../components/ui/Button"
+import { ProjectType } from "../data/type"
+import Card from "./ui/Card"
+import Button from "./ui/Button"
 
 interface ProjectCardProps {
     project: ProjectType

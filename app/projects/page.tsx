@@ -1,5 +1,5 @@
 import { projectsData } from "@/data/projectsData"
-import ProjectCard from "../componets/ProjectCard"
+import ProjectCard from "../../components/ProjectCard"
 import { ProjectType } from "@/data/type"
 import meta from "../componets/helper/metadata"
 

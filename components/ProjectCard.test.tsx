@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest"
 import { render, screen, cleanup } from "@testing-library/react"
 import ProjectCard from "./ProjectCard"
-import { ProjectType } from "../../data/type"
+import { ProjectType } from "../data/type"
 
 const project: ProjectType = {
     id: 1,
