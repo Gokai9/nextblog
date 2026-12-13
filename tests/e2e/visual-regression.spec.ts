@@ -78,10 +78,13 @@ test.describe("visual regression", () => {
           for (const theme of THEMES) {
             test.use({
               viewport: { width: size.widthPx, height: size.heightPx },
-              colorScheme: theme,
             });
 
             test(`matches baseline ${route.name} @ ${size.widthPx}w ${theme}`, async ({ page }) => {
+              // Explicitly set colorScheme per-test; test.use() in a loop does not
+              // reliably reset it between iterations, which made light and dark
+              // produce identical screenshots (dark theme was vacuous).
+              await page.emulateMedia({ colorScheme: theme });
               await page.goto(route.path, { waitUntil: "networkidle" });
               // Wait for web fonts (next/font Inter) to finish loading, then for
               // the resulting layout reflow to settle, so text line-wrapping is

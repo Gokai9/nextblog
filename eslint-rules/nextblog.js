@@ -65,6 +65,30 @@ function createNoHardcodedColors(context) {
   };
 }
 
+// A `destructive` variant must deepen its own destructive tone on hover
+// (`hover:bg-destructive-*`), never shift to a different accent color.
+// Mechanical check on object property values named `destructive`.
+function createNoDestructiveHoverAccent(context) {
+  return {
+    Property(node) {
+      const key = node.key;
+      const keyName = key && key.name;
+      if (!keyName || !/destructive/.test(keyName)) return;
+      if (node.value.type !== 'Literal' || typeof node.value.value !== 'string') return;
+      const hoverBgs = node.value.value.match(/hover:bg-\S+/g);
+      if (!hoverBgs) return;
+      for (const match of hoverBgs) {
+        if (!/hover:bg-destructive-/.test(match)) {
+          context.report({
+            node: node.value,
+            message: `Destructive variant uses '${match}' on hover; it must deepen its own destructive tone (hover:bg-destructive-*), never shift to a different accent color.`,
+          });
+        }
+      }
+    },
+  };
+}
+
 // File location: shared components must live in components/ (page sections)
 // or components/ui/ (design-system primitives), never in the legacy misspelled
 // app/componets/ folder. Mechanical check on file path.
@@ -86,5 +110,6 @@ module.exports = {
     'no-banned-tailwind-values': { create: createNoBannedValues },
     'no-hardcoded-colors': { create: createNoHardcodedColors },
     'no-wrong-component-location': { create: createNoWrongComponentLocation },
+    'no-destructive-hover-accent': { create: createNoDestructiveHoverAccent },
   },
 };

@@ -136,21 +136,4 @@
     --border: #262626;
     --ring: #e2987d;
   }
-
-  @theme {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-accent: var(--primary);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-border: var(--border);
-    --color-ring: var(--ring);
-    --color-tertiary: var(--color-sand-800);
-    --color-accent-hover: var(--color-terracotta-500);
-    --color-destructive: var(--color-terracotta-400);
-  }
 }
