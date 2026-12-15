@@ -45,6 +45,6 @@ jobs:
         run: pnpm test
 
       - name: Visual regression
-        run: pnpm test:visual${{ inputs.update_snapshots == 'true' && ' --update-snapshots' || '' }}
+        run: pnpm test:visual${{ inputs.update_snapshots && ' --update-snapshots' || '' }}
         env:
           UPDATE_SNAPSHOTS: ${{ inputs.update_snapshots }}
