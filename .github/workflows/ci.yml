@@ -4,6 +4,13 @@ on:
   push:
     branches: [main, redesign/*]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Regenerate visual regression baselines'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   lint-and-test:
@@ -38,4 +45,13 @@ jobs:
         run: pnpm test
 
       - name: Visual regression
-        run: pnpm test:visual
+        run: pnpm test:visual${{ inputs.update_snapshots && ' --update-snapshots' || '' }}
+        env:
+          UPDATE_SNAPSHOTS: ${{ inputs.update_snapshots }}
+
+      - name: Upload updated visual baselines
+        if: ${{ inputs.update_snapshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: tests/e2e/screenshots/baseline/

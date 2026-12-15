@@ -11,7 +11,13 @@ export function selectRelatedPosts(
     (post) => post.slug !== excludeSlug
   );
 
-  const shuffled = [...eligible].sort(() => 0.5 - Math.random());
+  const shuffled = [...eligible].sort((a, b) => {
+    // Sort by date (newest first) so related posts are deterministic
+    // across renders — required for visual regression testing.
+    const aDate = new Date(a.date).getTime();
+    const bDate = new Date(b.date).getTime();
+    return bDate - aDate;
+  });
 
   return shuffled.slice(0, count);
 }
