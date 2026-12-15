@@ -3,10 +3,10 @@ import { selectRelatedPosts } from "./select-related-posts";
 import type { Post } from "./index";
 
 function makePosts(slugs: string[]): Post[] {
-  return slugs.map((slug) => ({
+  return slugs.map((slug, i) => ({
     title: `Title ${slug}`,
     slug,
-    date: "2024-01-01",
+    date: `2024-01-${String(i + 1).padStart(2, "0")}`,
     description: `Desc ${slug}`,
     body: `Body ${slug}`,
     category: ["cat"],
@@ -56,12 +56,12 @@ describe("selectRelatedPosts", () => {
     expect(result.map((p) => p.slug).sort()).toEqual([...slugs].sort());
   });
 
-  it("produces different shuffles across repeated calls", () => {
+  it("produces the same order across repeated calls (deterministic)", () => {
     const orders = new Set<string>();
     for (let i = 0; i < 20; i++) {
       orders.add(selectRelatedPosts(posts, 5).map((p) => p.slug).join(","));
     }
-    // With 5! = 120 permutations, 20 draws virtually guarantee > 1 distinct order.
-    expect(orders.size).toBeGreaterThan(1);
+    // With date-based sort, the order is deterministic across calls.
+    expect(orders.size).toBe(1);
   });
 });
