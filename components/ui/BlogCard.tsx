@@ -17,7 +17,7 @@ export default function BlogCard({ post }: BlogCardProps) {
         <Card.Title>
           <Link
             href={`/blog/${post.slug}`}
-            className="text-primary hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             {post.title}
           </Link>

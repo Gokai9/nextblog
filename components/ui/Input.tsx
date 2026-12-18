@@ -48,7 +48,7 @@ const Input = forwardRef<
     if (error) describedby.push(`${inputId}-error`)
 
     const base = [
-      "block w-full rounded-xl border bg-primary text-primary",
+      "block w-full rounded-xl border bg-primary text-foreground",
       `border-${hasError ? "destructive" : "border"}`,
       "placeholder:text-muted-foreground",
       "disabled:bg-muted disabled:text-muted-foreground",

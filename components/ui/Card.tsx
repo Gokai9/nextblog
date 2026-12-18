@@ -87,7 +87,7 @@ export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement>
 }
 
 function CardTitle({ className, ...props }: CardTitleProps) {
-  const classes = ["text-xl font-semibold text-primary", className]
+  const classes = ["text-xl font-semibold text-foreground", className]
     .filter(Boolean)
     .join(" ")
   return <h3 className={classes} {...props} />

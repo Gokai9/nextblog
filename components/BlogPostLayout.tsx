@@ -63,7 +63,7 @@ export default function BlogPostLayout({
                 <li key={category}>
                   <a
                     href={`/blog?category=${category}`}
-                    className="text-primary hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     {category}
                   </a>

@@ -1,7 +1,6 @@
 import Me from "../../components/Me";
 import AboutSection from "../../components/AboutSection";
 import SkillsSection from "../../components/SkillsSection";
-import Footer from "../../components/Footer";
 import Container from "../../components/ui/Container";
 import PageHeader from "../../components/ui/PageHeader";
 import meta from "../../components/helper/metadata";
