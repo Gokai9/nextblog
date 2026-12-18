@@ -19,7 +19,6 @@ export default function About() {
         <SkillsSection />
       </Container>
       <Me />
-      <Footer />
     </div>
   );
 }
