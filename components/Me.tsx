@@ -1,5 +1,5 @@
-import Image from "next/image"
 import Link from "next/link"
+import Avatar from "./ui/Avatar"
 
 const Me = () => {
     return (
@@ -11,13 +11,7 @@ const Me = () => {
                 <span> I publish my writing on <Link href="/blog" className="border-b hover:bg-accent">this Blog</Link></span>
             </p>
             </div>
-            <Image
-                className="rounded-full aspect-square object-cover"
-                src="/beta.jpg"
-                width={350}
-                height={350}
-                alt="Picture of the author"
-                />
+            <Avatar src="/beta.jpg" alt="Picture of the author" size="xl"/>
         </div>
     )
 }
